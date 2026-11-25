@@ -10,11 +10,11 @@ Wi-Fi with no internet, press **Load from file** and pick that file.
   US post-office town.
 - **US ZIPs:** each ZIP maps to its own post-office town, or the nearest one with
   the same clock (UTC offset and daylight-saving rule).
-- **Accuracy:** positions are to 0.01° (about 1 km), which is fine for setting a
-  mount's site before you sync.
-- **Size:** 1.2 MB, about 570 KB when compressed in transit.
+- **Accuracy:** positions are to 0.0001° (about 11 m) -- the town centre, which is
+  fine for setting a mount's site before you sync.
+- **Size:** 1.45 MB, about 700 KB when compressed in transit.
 
-Format: SCT1, little-endian, documented with its generator in the mount firmware's
+Format: SCT2 (tag `sites-v2` and later; `sites-v1` was SCT1 at 0.01°), little-endian, documented with its generator in the mount firmware's
 `tools/sitesdb/` folder.
 
 ## Data sources and credit
@@ -25,4 +25,4 @@ Format: SCT1, little-endian, documented with its generator in the mount firmware
 - US ZIP codes: the `zipcodes` Python package (MIT).
 
 The list has been modified from these sources: it was selected, deduplicated,
-rounded to 0.01° and packed into a binary table.
+rounded to 0.0001° and packed into a binary table.
