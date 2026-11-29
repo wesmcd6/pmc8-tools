@@ -12,7 +12,7 @@ Downloads for **Explore Scientific&trade; PMC-Eight&trade;** telescope mount use
 
 Envision the Heavens&trade; (Envision for short) was called ExploreStars Envision before 2.5.2.0.
 
-📦 **[Get the v2.6.1.0 release →](../../releases/tag/v2.6.1.0)**
+📦 **[Get the v2.6.2.0 release →](../../releases/tag/v2.6.2.0)**
 
 The Releases page carries pre-built binaries for every platform. Pick the asset that matches your device:
 
