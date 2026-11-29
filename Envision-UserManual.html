@@ -119,7 +119,7 @@
 <ul>
   <li><a href="#overview">1. Overview</a>
     <ul>
-      <li><a href="#whatsnew">What's New in 2.6.1.0</a></li>
+      <li><a href="#whatsnew">What's New in 2.6.2.0</a></li>
     </ul>
   </li>
   <li><a href="#install">2. Installation</a></li>
@@ -186,6 +186,7 @@
       <li><a href="#ss-images">8.18 Object Pictures on the Chart</a></li>
       <li><a href="#ss-meteors">8.19 Meteor Showers</a></li>
       <li><a href="#ss-comets">8.20 Comets</a></li>
+      <li><a href="#ss-asteroids">8.21 Asteroids</a></li>
     </ul>
   </li>
   <li><a href="#calculators">9. Calculators</a></li>
@@ -241,7 +242,7 @@
 
 <h1>Envision the Heavens User Manual</h1>
 <p class="subtitle">Explore Scientific PMC-Eight&trade; Telescope Mount Control</p>
-<p><strong>Version 2.6.1.0</strong> &bull; November 2026</p>
+<p><strong>Version 2.6.2.0</strong> &bull; November 2026</p>
 
 <!-- ======================= OVERVIEW ======================= -->
 <h2 id="overview">1. Overview</h2>
@@ -249,10 +250,31 @@
 <p>The app supports four ways of talking to your mount: two over WiFi (one for current ESP32 firmware, one for legacy modules), Bluetooth Classic on Android, and USB serial on Windows. Your commands are forwarded to the PMC-Eight's Propeller processor regardless of route. See <a href="#connection">Section 5.1</a> for picking the right one for your hardware.</p>
 
 <div class="note" id="whatsnew">
+<strong>What's New in 2.6.2.0</strong>
+<ul>
+  <li><strong>Asteroids.</strong> The year's brightest asteroids: a Target page chip, gold diamonds on the chart,
+      GoTo and Follow. See <a href="#ss-asteroids">Section 8.21</a>.</li>
+  <li><strong>When to look.</strong> The Visibility page gives an asteroid's brightness and shades its best
+      nights. See <a href="#visibility">Section 6.8</a>.</li>
+  <li><strong>Meteor showers active today.</strong> A new chip on the Target page. See
+      <a href="#catalog">Section 6.1</a>.</li>
+  <li><strong>The Moon, where you see it.</strong> Now placed for your site, so a Moon GoTo lands on it. See
+      <a href="#solar">Section 6.3</a>.</li>
+  <li><strong>Safer tracking.</strong> Tracking stops below the horizon, and always by 2 hours past the
+      meridian. See <a href="#meridian">Section 7.2</a>.</li>
+  <li><strong>New ESP32 firmware.</strong> Envision works with the new ESP32 firmware for enhanced mount
+      control. Its release is pending; Envision still works with all legacy RN-131 and ESP32 firmware. See
+      <a href="#connection">Section 5.1</a>.</li>
+  <li><strong>Where the phone points, in the telemetry strip.</strong> See <a href="#telemetry">Section 4.2</a>.</li>
+  <li><strong>PUSH-TO ON / OFF</strong> on the chart. See <a href="#ss-pushto">Section 8.6</a>.</li>
+  <li><strong>Catalog and pictures.</strong> New pictures from Myron Wasiuta, Sean M McHenry and Jim McKee,
+      and catalog corrections.</li>
+  <li><strong>Fixes.</strong> The Visibility chart's Now line, and other small fixes.</li>
+</ul>
 <strong>What's New in 2.6.1.0</strong>
 <ul>
   <li><strong>Comets.</strong> Every known comet, from the IAU Minor Planet Center's orbits, refreshed
-      weekly. A <strong>Comets</strong> chip on the Target page (the chips are now two rows of four), search by
+      weekly. A <strong>Comets</strong> chip on the Target page (the chips are now two rows), search by
       name or type <em>comets</em> for them all, and a green comet symbol on the chart with its tails pointing
       away from the Sun. Each comet shows its brightness, distance, perihelion and the date it is brightest;
       GoTo and Follow work as for a planet. See <a href="#ss-comets">Section 8.20</a>.</li>
@@ -327,7 +349,7 @@
   <li><strong>Atmospheric refraction is corrected</strong> for alignment and GoTo, and Star Align says
       whether the correction is ON or OFF (turn it off only for indoor bench tests).</li>
   <li><strong>Meridian flips.</strong> A flip is now an ordinary GoTo to your target, with the
-      alignment applied. Tracking stops at a per-mount limit if a flip is held or Auto flip is off.
+      alignment applied. Tracking stops at a per-mount limit if a flip didn&rsquo;t happen or Auto flip is off.
       See Section 7.2.</li>
   <li><strong>Sync</strong> accepts a chart pick, refuses the same star twice, and accepts a
       double star only where a wrong component couldn't hurt. A refused sync can still be used
@@ -530,6 +552,20 @@
   <tr><td>Status</td><td>Text</td><td>Gray</td><td>Mount status (Idle, Slewing, Tracking, etc.)</td></tr>
 </table>
 
+<h4>With No Mount Connected</h4>
+<p>With no mount connected, the strip shows dashes, except on the Star Seeker chart, where it shows where the
+chart is pointing: the centre of the screen. These numbers are in <strong>amber</strong>, and the status corner
+says where they come from:</p>
+<table>
+  <tr><th>Chart mode</th><th>Label</th><th>Where the numbers come from</th></tr>
+  <tr><td>LIVE or VR</td><td>PHONE</td><td>The phone's motion sensors: where the phone is aimed</td></tr>
+  <tr><td>FREE</td><td>CHART</td><td>The part of the sky you have panned to</td></tr>
+</table>
+<p>They are shown less finely than the mount's &mdash; RA and Dec to the minute, Alt and Az to a tenth of a
+degree, HA as H:MM &mdash; because a phone's compass is only good to a degree or two. Green numbers with seconds
+are always the mount's; amber numbers are always the phone's or the chart's. As soon as a mount connects, the
+strip goes back to the mount's position. LST always shows.</p>
+
 <h3 id="navbar">4.3 Navigation Bar</h3>
 <p>The bottom navigation bar is the main way you move between screens. From left to right:</p>
 
@@ -623,6 +659,7 @@
 
 <h4>WiFi (HTTP bridge) &mdash; current ESP32 firmware</h4>
 <p>The default. Enter the PMC-Eight's IP address &mdash; <code>192.168.47.1</code> for the mount's own AP network, or its LAN address if it has joined your home WiFi.</p>
+<div class="note"><strong>New ESP32 firmware.</strong> Envision works with the new ESP32 firmware for enhanced mount control. The new ESP32 firmware release is pending. Envision still works with all legacy RN-131 and ESP32 firmware.</div>
 
 <h4>TCP (legacy mounts)</h4>
 <p>Direct raw-TCP connection to the mount's WiFi module. Use this for RN-131, older ESP8266, and older ESP32 units, or any time you want a faster path on a modern ESP32.</p>
@@ -770,13 +807,13 @@ To clear the override so the manual follows the Setup page again:
 The override is now cleared. From this point on, whatever language you set on the <strong>Setup</strong> page will carry over to the manual the next time you open Help.
 </div>
 
-<h3 id="data-update">5.7 Comet and Meteor Data</h3>
-<p>Comets and meteor showers come from files Envision downloads and keeps on the device (<a href="#ss-comets">Section 8.20</a>, <a href="#ss-meteors">Section 8.19</a>). They update themselves, but you can update them now with <strong>Update comet and meteor data</strong>:</p>
+<h3 id="data-update">5.7 Comet, Asteroid and Meteor Data</h3>
+<p>Comets, asteroids and meteor showers come from files Envision downloads and keeps on the device (<a href="#ss-comets">Section 8.20</a>, <a href="#ss-asteroids">Section 8.21</a>, <a href="#ss-meteors">Section 8.19</a>). They update themselves, but you can update them now with <strong>Update comet, asteroid and meteor data</strong>:</p>
 <ul>
   <li><strong>Comets:</strong> a fresh copy every time you press it, since the Minor Planet Center updates its file daily. A good moment is before a night out, when a new comet is in the news.</li>
-  <li><strong>Meteor showers:</strong> the file covers a whole year, so it is downloaded only if it is missing or from a past year. Otherwise you see <strong>Meteor shower data is current</strong>.</li>
+  <li><strong>Asteroids and meteor showers:</strong> each file covers a whole year, so it is downloaded only if it is missing or from a past year. Otherwise you see <strong>Asteroid and meteor shower data are current</strong> (or just one of the two, when only that one is).</li>
 </ul>
-<p>The line under the button shows what you have, for example <em>Comets: downloaded Nov 12, 14:05 &middot; Meteor showers: 2027 data</em>. The button is grayed out without an internet connection. If the comet file can't be fetched, you see <strong>Comet data could not be downloaded. Try again later.</strong> and the copy you have is kept.</p>
+<p>The line under the button shows what you have, for example <em>Comets: downloaded Nov 12, 14:05 &middot; Asteroids: 2026 data &middot; Meteor showers: 2027 data</em>. The button is grayed out without an internet connection. If the comet file can't be fetched, you see <strong>Comet data could not be downloaded. Try again later.</strong> and the copy you have is kept.</p>
 
 <!-- ======================= TARGET ======================= -->
 <h2 id="target">6. Target Page</h2>
@@ -853,7 +890,22 @@ The override is now cleared. From this point on, whatever language you set on th
 <tr>
   <td><span class="cls-symbol"><svg viewBox="-7 -7 14 14" width="18" height="18"><circle cx="0" cy="0" r="3.5" fill="#dda060"/></svg></span></td>
   <td><strong>Solar System</strong></td>
-  <td>Sun, Moon, planets, dwarf planets, asteroids. Filled amber disk.</td>
+  <td>Sun, Moon, planets and Pluto. Filled amber disk.</td>
+</tr>
+<tr>
+  <td><span class="cls-symbol"><svg viewBox="-7 -7 14 14" width="18" height="18"><path d="M -3,3 L 5.5,-5.5" stroke="#9be37a" stroke-width="1" stroke-opacity="0.85" fill="none"/><path d="M -3,3 Q 1.5,-0.5 2.5,-6" stroke="#9be37a" stroke-width="0.8" stroke-opacity="0.55" fill="none"/><path d="M -3,3 Q 1,-1 6,-2.5" stroke="#9be37a" stroke-width="0.8" stroke-opacity="0.55" fill="none"/><circle cx="-3" cy="3" r="2.2" fill="#9be37a"/></svg></span></td>
+  <td><strong>Comet</strong></td>
+  <td>Every comet in the downloaded comet file. Green head with its tails. On the chart the tails point away from the Sun (<a href="#ss-comets">Section 8.20</a>).</td>
+</tr>
+<tr>
+  <td><span class="cls-symbol"><svg viewBox="-7 -7 14 14" width="18" height="18"><path d="M 0,-4.8 L 4,0 L 0,4.8 L -4,0 Z" fill="#f2d24b" stroke="#8a6d12" stroke-width="0.9"/></svg></span></td>
+  <td><strong>Asteroid</strong></td>
+  <td>The year&rsquo;s bright asteroids, from the downloaded list. Gold diamond (<a href="#ss-asteroids">Section 8.21</a>).</td>
+</tr>
+<tr>
+  <td><span class="cls-symbol"><svg viewBox="-7 -7 14 14" width="18" height="18"><circle cx="0" cy="0" r="1.2" fill="#c9a6ff"/><line x1="2.44" y1="0.89" x2="5.64" y2="2.05" stroke="#c9a6ff" stroke-width="1" stroke-linecap="round"/><line x1="0.45" y1="2.56" x2="1.04" y2="5.91" stroke="#c9a6ff" stroke-width="1" stroke-linecap="round"/><line x1="-1.99" y1="1.67" x2="-4.60" y2="3.86" stroke="#c9a6ff" stroke-width="1" stroke-linecap="round"/><line x1="-2.44" y1="-0.89" x2="-5.64" y2="-2.05" stroke="#c9a6ff" stroke-width="1" stroke-linecap="round"/><line x1="-0.45" y1="-2.56" x2="-1.04" y2="-5.91" stroke="#c9a6ff" stroke-width="1" stroke-linecap="round"/><line x1="1.99" y1="-1.67" x2="4.60" y2="-3.86" stroke="#c9a6ff" stroke-width="1" stroke-linecap="round"/></svg></span></td>
+  <td><strong>Meteor shower radiant</strong></td>
+  <td>The point in the sky a shower&rsquo;s meteors seem to come from. Violet dot with rays (<a href="#ss-meteors">Section 8.19</a>).</td>
 </tr>
 <tr>
   <td><span class="cls-symbol"><svg viewBox="-7 -7 14 14" width="18" height="18"><circle cx="0" cy="0" r="5.5" fill="none" stroke="#9bd0ff" stroke-width="1"/><path d="M -2.4,2.4 L -2.4,-2.4 L 0,0.4 L 2.4,-2.4 L 2.4,2.4" fill="none" stroke="#9bd0ff" stroke-width="1.2" stroke-linejoin="miter"/></svg></span></td>
@@ -863,7 +915,7 @@ The override is now cleared. From this point on, whatever language you set on th
 </table>
 
 <h4>Class filter chips</h4>
-<p>Below the search field are eight toggle chips in two rows of four, each shown as the chart's symbol for that class. Tapping a chip filters the result list to that class; the status line below the chips always shows what's currently selected in plain text. Multiple chips combine with logical OR. Tap the same chip again to deselect.</p>
+<p>Below the search field are ten toggle chips in two rows of five, each shown as the chart's symbol for that class. Tapping a chip filters the result list to that class; the status line below the chips always shows what's currently selected in plain text. Multiple chips combine with logical OR. Tap the same chip again to deselect.</p>
 <p>The available chips and their behaviors:</p>
 <ul>
   <li><span class="cls-symbol"><svg viewBox="-7 -7 14 14" width="18" height="18"><circle cx="0" cy="0" r="5.5" fill="none" stroke="#9bd0ff" stroke-width="1"/><path d="M -2.4,2.4 L -2.4,-2.4 L 0,0.4 L 2.4,-2.4 L 2.4,2.4" fill="none" stroke="#9bd0ff" stroke-width="1.2" stroke-linejoin="miter"/></svg></span> <strong>Messier</strong> &mdash; the M1&ndash;M110 catalogue. Sorts in catalogue number order by default.</li>
@@ -872,8 +924,10 @@ The override is now cleared. From this point on, whatever language you set on th
   <li><span class="cls-symbol"><svg viewBox="-7 -7 14 14" width="18" height="18"><circle cx="0" cy="0" r="4" fill="none" stroke="#ffee66" stroke-width="1" stroke-dasharray="2,2"/></svg></span> <strong>Open Clusters</strong> &mdash; sorts brightest first.</li>
   <li><span class="cls-symbol"><svg viewBox="-7 -7 14 14" width="18" height="18"><rect x="-4" y="-4" width="8" height="8" fill="none" stroke="#ffb066" stroke-width="1" stroke-dasharray="2,2"/></svg></span> <strong>Nebulae</strong> &mdash; a hand-curated showpiece set with three difficulty tiers (see below). This chip is <em>exclusive</em>: tapping it deselects the others, and tapping any other chip turns it off.</li>
   <li><span class="cls-symbol"><svg viewBox="-7 -7 14 14" width="18" height="18"><circle cx="0" cy="0" r="2.5" fill="none" stroke="#aaa" stroke-width="1"/><circle cx="0" cy="0" r="0.6" fill="#aaa"/></svg></span> <strong>Asterisms</strong> &mdash; star patterns, sorts by visibility.</li>
-  <li><span class="cls-symbol"><svg viewBox="-7 -7 14 14" width="18" height="18"><circle cx="0" cy="0" r="3.5" fill="#dda060"/></svg></span> <strong>Solar System</strong> &mdash; Sun, Moon, planets, asteroids; live ephemeris coordinates.</li>
+  <li><span class="cls-symbol"><svg viewBox="-7 -7 14 14" width="18" height="18"><circle cx="0" cy="0" r="3.5" fill="#dda060"/></svg></span> <strong>Solar System</strong> &mdash; Sun, Moon, planets and Pluto, where they are now. Ceres, Vesta, Pallas and Juno are here too until the asteroid list is downloaded; then they are under <strong>Asteroids</strong>.</li>
   <li><span class="cls-symbol"><svg viewBox="-7 -7 14 14" width="18" height="18"><path d="M -3,3 L 5.5,-5.5" stroke="#9be37a" stroke-width="1" stroke-opacity="0.85" fill="none"/><path d="M -3,3 Q 1.5,-0.5 2.5,-6" stroke="#9be37a" stroke-width="0.8" stroke-opacity="0.55" fill="none"/><path d="M -3,3 Q 1,-1 6,-2.5" stroke="#9be37a" stroke-width="0.8" stroke-opacity="0.55" fill="none"/><circle cx="-3" cy="3" r="2.2" fill="#9be37a"/></svg></span> <strong>Comets</strong> &mdash; every comet in the downloaded comet file, brightest first; <strong>Visibility</strong> and <strong>Name</strong> re-sort them. Each row gives the estimated magnitude and the altitude now. See <a href="#ss-comets">Section 8.20</a>.</li>
+  <li><span class="cls-symbol"><svg viewBox="-7 -7 14 14" width="18" height="18"><path d="M 0,-4.8 L 4,0 L 0,4.8 L -4,0 Z" fill="#f2d24b" stroke="#8a6d12" stroke-width="0.9"/></svg></span> <strong>Asteroids</strong> &mdash; every asteroid in the downloaded yearly list, brightest first; <strong>Visibility</strong> and <strong>Name</strong> re-sort them. Each row gives the estimated magnitude and the altitude now. See <a href="#ss-asteroids">Section 8.21</a>.</li>
+  <li><span class="cls-symbol"><svg viewBox="-7 -7 14 14" width="18" height="18"><circle cx="0" cy="0" r="1.2" fill="#c9a6ff"/><line x1="2.44" y1="0.89" x2="5.64" y2="2.05" stroke="#c9a6ff" stroke-width="1" stroke-linecap="round"/><line x1="0.45" y1="2.56" x2="1.04" y2="5.91" stroke="#c9a6ff" stroke-width="1" stroke-linecap="round"/><line x1="-1.99" y1="1.67" x2="-4.60" y2="3.86" stroke="#c9a6ff" stroke-width="1" stroke-linecap="round"/><line x1="-2.44" y1="-0.89" x2="-5.64" y2="-2.05" stroke="#c9a6ff" stroke-width="1" stroke-linecap="round"/><line x1="-0.45" y1="-2.56" x2="-1.04" y2="-5.91" stroke="#c9a6ff" stroke-width="1" stroke-linecap="round"/><line x1="1.99" y1="-1.67" x2="4.60" y2="-3.86" stroke="#c9a6ff" stroke-width="1" stroke-linecap="round"/></svg></span> <strong>Meteor showers active today</strong> &mdash; the radiant of every shower active at any time today, each with its peak date, highest in the sky first. Needs the meteor shower file (see <a href="#ss-meteors">8.19 Meteor Showers</a>). Typing a shower&rsquo;s name or code in the search box still finds any radiant, active or not.</li>
 </ul>
 <p>To the right of the chip row is a small <strong>Sort</strong> column with three options: <strong>Brightness</strong>, <strong>Visibility</strong>, and <strong>Name</strong>. Visibility computes current altitude from your latitude/longitude and orders highest-in-sky first, continuing monotonically through below-horizon at the bottom. The first label adapts to the active chip &mdash; reads "Catalog #" when Messier is on, "Visibility" when Galaxies or Asterisms is on alone, "Brightness" otherwise. The center "Visibility" radio hides itself when the first label already means Visibility, since selecting either would do the same thing.</p>
 <p>Position-based deduplication is automatic when any chip is on. A galaxy with multiple alias rows (NGC primary plus Caldwell plus several Herschel-program entries) collapses to a single canonical row in the picker; type a query directly to see the individual alias rows when needed.</p>
@@ -924,13 +978,15 @@ The override is now cleared. From this point on, whatever language you set on th
 </div>
 
 <h3 id="solar">6.3 Solar System</h3>
-<p>Select a solar system body from the dropdown: Sun, Moon, planets (Mercury through Neptune), Pluto, and minor planets (Ceres, Vesta, Pallas, Juno).</p>
+<p>Select a solar system body from the dropdown: Sun, Moon, planets (Mercury through Neptune), Pluto, and minor planets (Ceres, Vesta, Pallas, Juno; once the asteroid list is downloaded, these are under the Asteroids heading below instead).</p>
 <ul>
   <li><strong>Blue text</strong> &mdash; above the horizon</li>
   <li><strong>Gray text</strong> &mdash; below the horizon</li>
 </ul>
 <p>Below the planets, a <strong>Comets</strong> heading lists the comets brighter than magnitude 12, brightest first, each with its estimated magnitude and altitude: <strong>light green</strong> while it is above the horizon, gray when it isn't. For every comet, faint ones included, use the <strong>Comets</strong> chip or search (<a href="#ss-comets">Section 8.20</a>).</p>
+<p>Then an <strong>Asteroids</strong> heading lists the asteroids brighter than magnitude 11, the same way: <strong>gold</strong> while it is above the horizon, gray when it isn't. A fainter one is under the <strong>Asteroids</strong> chip and in search (<a href="#ss-asteroids">Section 8.21</a>).</p>
 <p>Positions are computed offline using Meeus algorithms &mdash; no internet needed.</p>
+<p><strong>The Moon is placed where you see it.</strong> The Moon is close enough that where you stand on Earth changes where it appears, by up to about 1&deg;. Envision works this out from the latitude and longitude on the Setup page, so a Moon GoTo lands on it. Some planetarium programs show the Moon as seen from the center of the Earth, so they can differ from Envision by up to a degree.</p>
 <p>The tracking rate is set automatically: Solar rate for the Sun, Lunar rate for the Moon, Sidereal for everything else.</p>
 
 <h3 id="custom">6.4 Custom Coordinates &amp; Saved Targets</h3>
@@ -989,7 +1045,7 @@ The override is now cleared. From this point on, whatever language you set on th
   <tr><td>Pluto</td><td>20 minutes</td><td>essentially stationary</td></tr>
 </table>
 
-<p><strong>Comets</strong> have no fixed interval: Follow works out how fast the comet is moving against the stars from your site and re-points each time it has drifted about 1&prime;, at most every 15 seconds and at least every 20 minutes. Most comets move less than 3&prime; an hour, so that is every 20 minutes; a comet passing close to Earth at a degree an hour, every minute. When a comet sets, Follow turns itself off and says so ("&hellip; has set") rather than trying to slew below the horizon.</p>
+<p><strong>Comets</strong> have no fixed interval: Follow works out how fast the comet is moving against the stars from your site and re-points each time it has drifted about 1&prime;, at most every 15 seconds and at least every 20 minutes. Most comets move less than 3&prime; an hour, so that is every 20 minutes; a comet passing close to Earth at a degree an hour, every minute. When a comet sets, Follow turns itself off and says so ("&hellip; has set") rather than trying to slew below the horizon. Asteroids are followed the same way; most move under 1&prime; an hour.</p>
 <p>Follow stays on across page navigations: turn it on for the Moon, then go to Star Seeker or Control, and the mount keeps re-acquiring. It pauses while you slew the thumb pad and resumes on release. It also requires the mount to be tracking; if you stop tracking, Follow waits.</p>
 <p>Follow remembers your intent across target changes. If you have Follow on for the Moon and then pick Mars, Follow stays enabled but won't auto-slew until you press <strong>GOTO</strong> on Mars (so you don't get a surprise slew the moment you tap a new target).</p>
 
@@ -1021,8 +1077,9 @@ The override is now cleared. From this point on, whatever language you set on th
   <li><strong>Tap the date</strong> to open a calendar and pick any night. To change the year, tap the year at the top of the calendar.</li>
   <li><strong>Today</strong> returns to tonight with the cursor on the transit.</li>
 </ul>
-<p><strong>Planets and comets.</strong> These move against the stars, so the curve follows them through the night: the position is worked out every half hour for the night shown, and rise, transit, set and the cursor readout all use where the body is at that moment. A comet close to Earth can move several degrees in a night.</p>
+<p><strong>Planets, comets and asteroids.</strong> These move against the stars, so the curve follows them through the night: the position is worked out every half hour for the night shown, and rise, transit, set and the cursor readout all use where the body is at that moment. A comet close to Earth can move several degrees in a night.</p>
 <p><strong>Comets: when to look.</strong> For a comet, the lines under the name give its estimated magnitude on the night shown, whether it is brightening or fading, its distance from Earth and the Sun, its perihelion, and <strong>Brightest</strong> <em>date</em> &mdash; the night it is brightest over the next two years, or <strong>Brightest now</strong>. Tap the Brightest line to jump to that night. The calendar shades every night the comet is above the horizon while the sky is dark (the Sun 12&deg; or more below the horizon), whatever its brightness, deeper green when it is brighter (magnitude 12, 10 and 8). The magnitude tells you whether your telescope or camera can reach it.</p>
+<p><strong>Asteroids: when to look.</strong> The same, in gold: the magnitude on the night shown, brightening or fading, the distances, and <strong>Brightest</strong> <em>date</em>, the night it is brightest over the next 400 days (for most asteroids, when it is opposite the Sun). Tap it to jump to that night. The calendar shades the nights the asteroid is up in a dark sky, deeper gold when it is brighter (magnitude 11, 10 and 8).</p>
 <p><strong>Meteor showers.</strong> For a shower, the curve is the radiant&rsquo;s altitude on the night you picked, since the radiant moves from night to night. The line under the chart gives the shower&rsquo;s status for that night, and the calendar shades the nights it is active, darkest on the peak night. The best nights are the ones that are shaded and have the radiant high after midnight. See <a href="#ss-meteors">Section 8.19</a>.</p>
 
 <!-- ======================= CONTROL ======================= -->
@@ -1044,16 +1101,23 @@ The override is now cleared. From this point on, whatever language you set on th
 <ul>
   <li><strong>Pier side</strong> is displayed as "Pier: W" or "Pier: E" (orange text).</li>
   <li><strong>Auto flip</strong> toggle &mdash; automatically flips when the mount tracks more than 2 minutes past the meridian.</li>
+  <li><strong>Stop tracking below the horizon</strong> toggle (on by default) &mdash; if the scope tracks down below 0&deg; altitude, tracking stops and the app says so. It works whether Auto flip is on or off and with the limits below blank. It applies only while tracking, not during a GoTo. A target that never sets (near the pole) never reaches the horizon: there the 2-hour stop below is what protects the mount. Turn tracking back on and it stops again while the scope is still below the horizon.</li>
   <li><strong>FLIP</strong> button &mdash; manually trigger a meridian flip. Enabled when connected and the mount is past the meridian.</li>
   <li><strong>A flip is a GoTo.</strong> The mount goes to the selected target again (or, with no target selected, to where it points now), with the star alignment applied as for any GoTo. Past the meridian, the GoTo puts it on the other side of the pier.</li>
-  <li><strong>Polar axis too far off for a target near the pole:</strong> if the star alignment can't be solved for a GoTo (or a flip) on its normal side, the mount does not move. A prompt says so and offers: <em>Use the other pier</em> (when that works and stays within the mount&rsquo;s <em>auto flip off</em> limit; it says how far past the meridian that puts the mount), <em>Best attempt</em> (how far off it may land), or <em>Cancel</em>. A flip held this way is not retried for that crossing.</li>
-  <li><strong>Tracking limits</strong> (minutes past the meridian; blank = no stop). <em>Stop if a flip is held</em>: auto flip is on, a flip was due and hasn't happened. <em>Stop if auto flip is off</em> &mdash; also the limit after a flip landed on the other pier by choice (<em>Use the other pier</em>), where auto flip doesn&rsquo;t fire again that crossing. At a limit tracking stops and the app says so; GoTo the target to continue on the other side. Defaults come from the mount model (Setup) and change with it unless you edited them; <em>Mount defaults</em> restores them.
+  <li><strong>Polar axis too far off for a target near the pole:</strong> if the star alignment can't be solved for a GoTo (or a flip) on its normal side, the mount does not move. A prompt says so and offers: <em>Use the other pier</em> (when that works and stays within the mount&rsquo;s <em>auto flip off</em> limit; it says how far past the meridian that puts the mount), <em>Best attempt</em> (how far off it may land), or <em>Cancel</em>. A flip stopped this way is not retried for that crossing.</li>
+  <li><strong>Tracking limits</strong> (minutes past the meridian; blank = no stop of its own). <strong>Whatever these say, tracking always stops 2 hours past the meridian</strong> (on the RA axis), so the mount can't wind on into the tripod or wrap its cables; the limits can only make it stop sooner. Not on a fork mount (MSR EQ). <em>Stop if the flip didn&rsquo;t happen</em>: auto flip is on, a flip was due and hasn't happened (you cancelled the prompt, or the flip GoTo was blocked). <em>Stop if auto flip is off</em> &mdash; also the limit after a flip landed on the other pier by choice (<em>Use the other pier</em>), where auto flip doesn&rsquo;t fire again that crossing. At a limit tracking stops and the app says so; GoTo the target to continue on the other side. Defaults come from the mount model (Setup) and change with it unless you edited them; <em>Mount defaults</em> restores them.
     <table>
-      <tr><th>Mount</th><th>Flip held</th><th>Auto flip off</th></tr>
-      <tr><td>EXOS-2, ES G-11</td><td>+3 min</td><td>+3 min</td></tr>
-      <tr><td>iExos-100, iExos-200</td><td>+3 min</td><td>+1 h</td></tr>
+      <tr><th>Mount</th><th>Flip didn&rsquo;t happen</th><th>Auto flip off</th></tr>
+      <tr><td>EXOS-2 (its RA and Dec motor housings meet about 4 min past)</td><td>+3 min</td><td>+3 min</td></tr>
+      <tr><td>iExos-100, iExos-200, ES G-11</td><td>+3 min</td><td>+1 h</td></tr>
       <tr><td>MSR EQ (fork)</td><td>none</td><td>none</td></tr>
     </table>
+  </li>
+  <li><strong>When another program does the flip</strong> (N.I.N.A. or any other imaging program): turn <em>Auto flip</em> off in Envision so only one program flips, and set the other program to flip about <strong>2 minutes past the meridian</strong>. That leaves room for the flip and the plate solve after it to finish before the RA axis is carried back across the meridian. Envision follows the flip: once the mount is on the other side, its stops reset for that crossing. Envision's <em>Stop if auto flip is off</em> limit must be <strong>later</strong> than the other program's flip. If Envision stops tracking first, the mount stands still, the other program's flip may never come, and the exposure trails.
+    <ul>
+      <li><strong>EXOS-2:</strong> the RA and Dec motor housings meet about 4 minutes past the meridian. Flip at about 2 minutes and keep Envision's limit at 3 minutes.</li>
+      <li><strong>iExos-100, iExos-200, ES G-11:</strong> the mount itself can go well past the meridian (Envision's default is 1 hour), but your camera, cables or pier may not. Check your own rig before letting it run past.</li>
+    </ul>
   </li>
   <li><strong>Fork mounts</strong> (MSR EQ) never need a meridian flip; Auto flip and FLIP are off.</li>
 </ul>
@@ -1191,7 +1255,7 @@ The override is now cleared. From this point on, whatever language you set on th
 <p>Push-To turns the Star Seeker chart into a manual pointing guide. Phone orientation drives a live <em>aim marker</em> for where the optical tube is pointed; you pick a target (on the chart or on the Target page), the chart shows an arrow from your aim to the target with a live distance readout, and you physically push the telescope until the aim marker reaches the target. Designed for non-motorized mounts (Dobsonians, alt-az manuals, push-to-converted equatorials) and for motorized mounts with the clutches released for visual sweeping.</p>
 
 <h4>The PUSH-TO Button and the Connect Switchover</h4>
-<p>Turn Push-To on and off with the <strong>PUSH-TO</strong> button on the chart, next to the FREE / LIVE / VR button; it is green when on. The app <strong>remembers your choice</strong> for the next launch. It starts off the first time, so with Push-To off the chart is a plain planetarium: a target you pick on the Target page is centred on the chart, and nothing guides you to it. With Push-To on, the chart guides you to your target with the sensor-driven aim marker, and all motor GoTo buttons are disabled and labeled <code>GOTO (push-to)</code> as a reminder.</p>
+<p>Turn Push-To on and off with the <strong>PUSH-TO</strong> button on the chart, next to the FREE / LIVE / VR button. It says what it is: <strong>PUSH-TO ON</strong> (filled green) or <strong>PUSH-TO OFF</strong> (green outline); grey means the phone has no motion sensors. The app <strong>remembers your choice</strong> for the next launch. It starts off the first time, so with Push-To off the chart is a plain planetarium: a target you pick on the Target page is centred on the chart, and nothing guides you to it. With Push-To on, the chart guides you to your target with the sensor-driven aim marker, and all motor GoTo buttons are disabled and labeled <code>GOTO (push-to)</code> as a reminder.</p>
 <p><strong>Connecting the mount automatically turns Push-To off</strong> for that session. Once a mount session is established the app assumes you're motorized; chart pip switches to motor counts, GoTo buttons enable. Disconnecting turns it back on if it was on before. You can turn Push-To on with a mount connected any time &mdash; common reason: clutches released for finder-style sweeping with a connected mount.</p>
 
 <h4>Sensor Permission (iPhone)</h4>
@@ -1238,6 +1302,7 @@ The override is now cleared. From this point on, whatever language you set on th
 <p><strong>Settle the altitude in daylight.</strong> Because gravity is the reference, altitude can be got right before dark and with no stars at all: a <strong>daytime polar alignment</strong> sets the mount accurately in altitude, and from then on the chart's altitude follows it. The proviso is the same mechanical one &mdash; the phone's mounting tray has to be <em>flat to the OTA's line of sight</em>. The tool reads the tilt of whatever surface the phone is lying on, and the chart then assumes that tilt is the tube's; if the tray sits at an angle to the line of sight, that angle is built into everything afterwards. Square the tray first, align in the afternoon, and by nightfall ALIGN has only the compass error left to correct. See <a href="#polar">Section 12 &mdash; Polar Alignment</a> for the full procedure.</p>
 <p>ALIGN does <strong>not</strong> issue a PMC-Eight Sync, modify the mount alignment model, or move the motors. It only writes to the phone-sensor calibration in local storage. If a motorized mount is connected, its alignment is independent of push-to ALIGN.</p>
 <p>The ALIGN button is always visible while Push-To is on. It is greyed out until both sensors are confirmed working AND you have an active push-to target. The single exception is the cold-boot iPhone case described above, where ALIGN is tappable from the start (its first tap is the iOS permission gesture).</p>
+<p>ALIGN also shows in <strong>LIVE</strong> and <strong>VR</strong> with Push-To off, so seeing ALIGN next to <strong>PUSH-TO OFF</strong> is normal. There it lines the chart up with the sky on a target you have centred, the same way, but nothing guides you to targets (see <a href="#ss-live">&sect;8.4</a>).</p>
 
 <h4>Push-To with a Motorized Mount Connected</h4>
 <p>If a motorized mount is connected and you turn Push-To on, the chart's Mount marker is sensor-driven (not motor-driven) so the chart reflects what your phone says, not what the motors say. Motor telemetry continues to run in the background (top app-bar RA/Dec strip still shows mount position).</p>
@@ -1368,7 +1433,7 @@ The override is now cleared. From this point on, whatever language you set on th
   <li><strong>Position</strong> &mdash; choose whether the mount marker and the RA/Dec readout show the model-corrected "true sky" position or the raw, uncorrected position. Available once you have at least a two-star alignment model; the change takes effect on the next position update.</li>
   <li><strong>Reference Lines</strong> &mdash; the four yellow great circles (ecliptic, celestial equator, galactic equator, local meridian) each with separate <em>line</em> and <em>label</em> toggles, plus the zenith marker (Z). Once you know the meridian by sight, turn its label off without losing the line.</li>
   <li><strong>Coordinate Grids</strong> &mdash; RA/Dec grid + labels, Alt/Az grid + labels.</li>
-  <li><strong>Catalog</strong> &mdash; stars, DSOs, constellation lines + labels (the <strong>LINES</strong> top-right button toggles both as a unit), planets + labels, <strong>Comets</strong> (<a href="#ss-comets">&sect;8.20</a>; their names follow Planet labels), and <strong>Object images</strong> (<a href="#ss-images">&sect;8.18</a>). With Object images on, <strong>Images appear</strong> sets how early pictures show as you zoom in: <strong>Late</strong>, <strong>Normal</strong>, <strong>Early</strong> or <strong>Earliest</strong>. Early settings show pictures as small patches at wide fields &mdash; a map of where the pictures are.</li>
+  <li><strong>Catalog</strong> &mdash; stars, DSOs, constellation lines + labels (the <strong>LINES</strong> top-right button toggles both as a unit), planets + labels, <strong>Comets</strong> (<a href="#ss-comets">&sect;8.20</a>) and <strong>Asteroids</strong> (<a href="#ss-asteroids">&sect;8.21</a>; the names of both follow Planet labels), and <strong>Object images</strong> (<a href="#ss-images">&sect;8.18</a>). With Object images on, <strong>Images appear</strong> sets how early pictures show as you zoom in: <strong>Late</strong>, <strong>Normal</strong>, <strong>Early</strong> or <strong>Earliest</strong>. Early settings show pictures as small patches at wide fields &mdash; a map of where the pictures are.</li>
   <li><strong>Reticle &amp; Markers</strong> &mdash; Telrad rings + diameter labels, mount marker, camera FOV box (<a href="#cam-fov">&sect;9.1</a>), center-of-field label.</li>
   <li><strong>Display</strong> &mdash; the bottom-left FOV/mag/alt/az/RA/Dec readout.</li>
 </ul>
@@ -1377,7 +1442,7 @@ The override is now cleared. From this point on, whatever language you set on th
 
 <h3 id="ss-offline">8.16 Data &amp; Offline</h3>
 <p>All chart data &mdash; star catalog, DSO catalog, constellation lines, and the planetary ephemeris &mdash; is bundled with the app and cached by the service worker. Star Seeker works exactly the same on home WiFi, on the mount's AP network, or in airplane mode at a dark-sky site.</p>
-<p>The exceptions are the <a href="#ss-meteors">meteor shower dates</a>, which change every year and are downloaded once a year, and the <a href="#ss-comets">comet orbits</a>, downloaded and refreshed every week. Once downloaded, both work offline too. To update them now, before a night at a dark site, use <strong>Update comet and meteor data</strong> on the Setup page (<a href="#data-update">Section 5.7</a>).</p>
+<p>The exceptions are the <a href="#ss-meteors">meteor shower dates</a>, which change every year and are downloaded once a year, the <a href="#ss-comets">comet orbits</a>, downloaded and refreshed every week, and the <a href="#ss-asteroids">asteroid list</a>, downloaded once a year. Once downloaded, all three work offline too. To update them now, before a night at a dark site, use <strong>Update comet, asteroid and meteor data</strong> on the Setup page (<a href="#data-update">Section 5.7</a>).</p>
 
 <h3 id="ss-wiki">8.17 Wikipedia Lookup</h3>
 <p>Star Seeker has two ways to open the Wikipedia article for a chart object:</p>
@@ -1442,7 +1507,7 @@ The override is now cleared. From this point on, whatever language you set on th
 </div>
 
 <h4>The yearly download</h4>
-<p>Shower peaks fall on slightly different dates each year, so the dates come from a small file (a few kilobytes) for the year, from the International Meteor Organization&rsquo;s Working List of Visual Meteor Showers. Envision downloads it when the app opens and the file it has is missing or from an earlier year, or when you press <strong>Update comet and meteor data</strong> on the Setup page (<a href="#data-update">Section 5.7</a>). You will see:</p>
+<p>Shower peaks fall on slightly different dates each year, so the dates come from a small file (a few kilobytes) for the year, from the International Meteor Organization&rsquo;s Working List of Visual Meteor Showers. Envision downloads it when the app opens and the file it has is missing or from an earlier year, or when you press <strong>Update comet, asteroid and meteor data</strong> on the Setup page (<a href="#data-update">Section 5.7</a>). You will see:</p>
 <ul>
   <li><strong>Meteor shower data downloaded</strong> or <strong>updated</strong>: the new year&rsquo;s file arrived.</li>
   <li><strong>Meteor shower data is not downloaded. Connect to the internet and open the app again.</strong> The app has never had the file. Until it does, there are no radiants on the chart and no status lines.</li>
@@ -1495,9 +1560,54 @@ The override is now cleared. From this point on, whatever language you set on th
   <tr><td>a week to two weeks old</td><td>Downloads a fresh one: <strong>Comet data updated</strong></td><td>The copy is used, no message. The next check tries again.</td></tr>
   <tr><td>over two weeks old</td><td>Downloads a fresh one: <strong>Comet data updated</strong></td><td>The copy is still used, with a warning: <strong>Comet data is</strong> <em>n</em> <strong>days old. Connect to the internet and open the app again.</strong> The warning shows <strong>at most once a day</strong>, however often the app checks.</td></tr>
 </table>
-<p>So with the internet available, the copy is never more than a week (plus a few hours) old. A failed or cut-off download never replaces a good copy. To get a fresh copy now, use <strong>Update comet and meteor data</strong> on the Setup page (<a href="#data-update">Section 5.7</a>).</p>
+<p>So with the internet available, the copy is never more than a week (plus a few hours) old. A failed or cut-off download never replaces a good copy. To get a fresh copy now, use <strong>Update comet, asteroid and meteor data</strong> on the Setup page (<a href="#data-update">Section 5.7</a>).</p>
 <p><strong>Positions are separate from the file.</strong> The file holds each comet's orbit; where the comet is at any moment is worked out from it on the phone, continuously: the lists and status lines each minute, the chart every 2 minutes, Follow before each re-point. An older copy is still good for positions for weeks; it drifts slowly, most for a comet that has just passed close to a planet. (The 2-hour update in <a href="#ss-meteors">Section 8.19</a> is for meteor shower radiants, not comets.)</p>
 <p>The file is kept on the device, so comets work offline at a dark site.</p>
+
+<h3 id="ss-asteroids">8.21 Asteroids</h3>
+<p>Envision shows the year's brightest asteroids, 314 in 2026. They come from the IAU Minor Planet Center's yearly list of bright minor planets, which the app downloads. Positions and brightness are worked out on the phone, offline, for any date. They match NASA JPL's to within 2&prime; all year, well inside a low-power eyepiece field.</p>
+
+<h4>On the chart</h4>
+<p>An asteroid is drawn as a small gold diamond <span class="cls-symbol"><svg viewBox="-7 -7 14 14" width="18" height="18"><path d="M 0,-4.8 L 4,0 L 0,4.8 L -4,0 Z" fill="#f2d24b" stroke="#8a6d12" stroke-width="0.9"/></svg></span>. The brighter ones are drawn larger, and the symbol grows as you zoom in. Even in a large telescope an asteroid looks like a star, so the diamond marks which point of light it is.</p>
+<ul>
+  <li><strong>Asteroids brighter than magnitude 12 are drawn</strong> (a few dozen at a time), whatever the magnitude slider says, as the planets are. They gather along the ecliptic. The one you have picked is drawn however faint it is.</li>
+  <li><strong>Names</strong> are shown for asteroids brighter than magnitude 11, using the <strong>Planet labels</strong> setting. Any other asteroid is named by the center label or when you tap it.</li>
+  <li><strong>Tap an asteroid</strong> to select it; GoTo, Follow and the status lines then work as for a comet.</li>
+  <li><strong>Asteroids</strong> in the chart settings (Catalog) hides them all.</li>
+</ul>
+
+<h4>Finding an asteroid</h4>
+<ul>
+  <li><strong>The Asteroids chip</strong> on the Target page lists them all, brightest first; sort by <strong>Visibility</strong> to see which are highest now.</li>
+  <li><strong>Search</strong> by name or number: <code>Vesta</code>, <code>4</code>, <code>(433)</code>, <code>Eros</code>. Search <code>asteroids</code> to list them all.</li>
+  <li><strong>Solar System</strong> lists the asteroids brighter than magnitude 11 under an Asteroids heading.</li>
+</ul>
+<p>A row is <strong>gold</strong> while the asteroid is above the horizon and gray when it isn't. Asteroids are named with their number, as in <em>4 Vesta</em>; one with no name yet is shown by its number alone.</p>
+
+<h4>The status lines</h4>
+<p>Under the Wikipedia button, in gold:</p>
+<ul>
+  <li><strong>About magnitude</strong> <em>m</em> &middot; <strong>brightening</strong> or <strong>fading</strong> (over the next week).</li>
+  <li>Its distance from Earth and from the Sun, in AU.</li>
+  <li><strong>Brightest</strong> <em>date</em> &middot; <strong>about magnitude</strong> <em>m</em>: the brightest it gets over the next 400 days, or <strong>Brightest now</strong>. For an asteroid in the main belt this is its opposition, when it is opposite the Sun and up all night. On the Visibility page, tap it to see that night (<a href="#visibility">Section 6.8</a>).</li>
+</ul>
+<p>Asteroid magnitudes are much more dependable than comet ones: an asteroid is a bare rock lit by the Sun, so it is usually within about half a magnitude of the prediction.</p>
+
+<h4>GoTo and Follow</h4>
+<p>As for a comet: GoTo is available only while the asteroid is above the horizon, Follow re-points each time it has drifted about 1&prime; (<a href="#goto">Section 6.5</a>), and an asteroid can't be used to SYNC. A main-belt asteroid moves about 0.6&prime; an hour near opposition, so sidereal tracking alone holds it in an eyepiece for a long while.</p>
+
+<h4>The asteroid list</h4>
+<p>The Minor Planet Center publishes the list once a year, early in January. Envision keeps a copy on the device and checks it each time you open the app:</p>
+<table>
+  <tr><th>The copy is</th><th>Online</th><th>Offline</th></tr>
+  <tr><td>missing (first use)</td><td>Downloads it: <strong>Asteroid data downloaded</strong></td><td><strong>Asteroid data is not downloaded. Connect to the internet and open the app again.</strong> No asteroids until it is.</td></tr>
+  <tr><td>this year's (or last year's, before January 10)</td><td colspan="2">Nothing happens: the copy is used, no message.</td></tr>
+  <tr><td>last year's, from January 10</td><td>Downloads this year's when it is published: <strong>Asteroid data updated</strong></td><td>The copy is used, no message.</td></tr>
+  <tr><td>last year's, from February 1</td><td>Downloads this year's: <strong>Asteroid data updated</strong></td><td>The copy is still used, with a warning: <strong>Asteroid data is from</strong> <em>year</em><strong>. Connect to the internet and open the app again.</strong>, at most once a day.</td></tr>
+</table>
+<p>A failed or cut-off download never replaces a good copy. To check for a new list now, use <strong>Update comet, asteroid and meteor data</strong> on the Setup page (<a href="#data-update">Section 5.7</a>).</p>
+<p>With the list downloaded, Ceres, Vesta, Pallas and Juno are placed from it too, closer than the app's built-in orbits for them (Vesta about 30&prime; closer in 2026).</p>
+<p>The file is kept on the device, so asteroids work offline at a dark site.</p>
 
 <!-- ======================= CALCULATORS ======================= -->
 <h2 id="calculators">9. Calculators</h2>
@@ -1899,7 +2009,7 @@ The override is now cleared. From this point on, whatever language you set on th
 
 <h3 id="image-contributors">Image contributors</h3>
 <p>The object pictures in Envision come from these photographers and organizations. Thank you to all of them.</p>
-<p><strong>Photographers:</strong> Jim McKee (see more of his work on <a href="https://app.astrobin.com/u/mckeejh" target="_blank">AstroBin</a>), Sean M McHenry, Steve Lang, Ryan Wecker, Wes McDonald, Adam Block (Mount Lemmon SkyCenter, University of Arizona), Andreigusan, Ardenau4, Chuck Ayoub, David (Deddy) Dayag, Fabian Rodriguez Frustaglia, Juan lacruz, Kevinmloch, Minnastronomer, Taavi Niittee and Yann Sainty.</p>
+<p><strong>Photographers:</strong> Jim McKee (see more of his work on <a href="https://app.astrobin.com/u/mckeejh" target="_blank">AstroBin</a>), Sean M McHenry, Steve Lang, Ryan Wecker, Wes McDonald, Adam Block (Mount Lemmon SkyCenter, University of Arizona), Andreigusan, Ardenau4, Chuck Ayoub, David (Deddy) Dayag, Fabian Rodriguez Frustaglia, Juan lacruz, Kevinmloch, Minnastronomer, Myron Wasiuta, Taavi Niittee and Yann Sainty.</p>
 <p><strong>Organizations and research teams:</strong> NASA, ESA, CSA and STScI (the Hubble, Webb, Spitzer, Voyager 2 and Dawn missions, and the Hubble Heritage Team); ESO, the European Southern Observatory (including the VISTA VMC Survey and PESSTO); NSF NOIRLab and AURA, with the Vera C. Rubin Observatory and the DESI Legacy Imaging Surveys; 2MASS (University of Massachusetts and IPAC/Caltech); Explore Scientific&trade; (the original ExploreStars&trade; pictures); and Wikimedia Commons, where many of these are published.</p>
 <p>The full list of image credits &mdash; each picture's source and licence &mdash; is in <code>LICENSES.md</code>, bundled with the app and in the <a href="https://github.com/wesmcd6/pmc8-tools/blob/envision/LICENSES.md" target="_blank">public Envision distribution repository</a>.</p>
 
